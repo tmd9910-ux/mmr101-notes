@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>멍무름101 알림장</title>
+<style>
+  :root{--ivory:#FBF7F0;--sage:#5E7A59;--sage-lt:#EDF1E9;--ink:#2B3328;--muted:#6D7569;--line:#E4DCCC}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ivory);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.65}
+  .wrap{max-width:520px;margin:0 auto;padding:40px 20px 56px;text-align:center}
+  .badge{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--sage-lt);color:var(--sage);font-size:12.5px;font-weight:700}
+  h1{margin:16px 0 8px;font-size:22px}
+  p{color:var(--muted);font-size:14.5px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:18px;text-align:left;font-size:14.5px}
+  a.btn{display:inline-block;margin-top:14px;padding:10px 16px;border-radius:12px;background:var(--sage);color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+  footer{margin-top:26px;font-size:12.5px;color:#8A917F}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">멍무름101 · 알림장</span>
+    <h1>오늘의 알림장을 여는 중이에요</h1>
+    <p>잠시만 기다려 주세요.</p>
+    <div class="card">
+      <p id="msg">알림장 주소를 찾고 있어요…</p>
+      <a class="btn" id="go" href="#" style="display:none">알림장 열기</a>
+    </div>
+    <footer>전남 장흥군 장흥읍 흥성로 101 · 멍무름101</footer>
+  </div>
+<script>
+(function () {
+  var code = String(location.hash || '').replace(/^#\/?/, '').trim();
+  var ok = /^[A-Za-z0-9]{4,32}$/.test(code);
+  var msg = document.getElementById('msg');
+  var go = document.getElementById('go');
+  if (ok) {
+    var url = './' + code + '/';
+    go.href = url;
+    go.style.display = 'inline-block';
+    location.replace(url);
+  } else {
+    msg.innerHTML = '알림장 링크가 올바르지 않아요.<br>카카오톡 알림장 버튼을 다시 눌러 주세요.';
+  }
+})();
+</script>
+</body>
+</html>
